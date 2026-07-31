@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .logout {
+            display: block;
+            width: 200px;
+            margin: 40px auto;
+            text-align: center;
+            background: #dc3545;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .logout:hover {
+            background: #b52a37;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <h1>Hello, {{ recruiter_name }}</h1>
+
+        <p>Select a Job Category to View Ranked Candidates</p>
+
+    </div>
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Available Job Categories
+        </h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h2>AI Engineer</h2>
+                <a href="/job/AI Engineer" class="btn">
+                    View Candidates
+                </a>
+            </div>
+
+            <div class="card">
+                <h2>Data Analyst</h2>
+                <a href="/job/Data Analyst" class="btn">
+                    View Candidates
+                </a>
+            </div>
+
+            <div class="card">
+                <h2>Software Engineer</h2>
+                <a href="/job/Software Engineer" class="btn">
+                    View Candidates
+                </a>
+            </div>
+
+            <div class="card">
+                <h2>Python Developer</h2>
+                <a href="/job/Python Developer" class="btn">
+                    View Candidates
+                </a>
+            </div>
+
+            <div class="card">
+                <h2>Java Developer</h2>
+                <a href="/job/Java Developer" class="btn">
+                    View Candidates
+                </a>
+            </div>
+
+            <div class="card">
+                <h2>Cyber Security</h2>
+                <a href="/job/Cyber Security" class="btn">
+                    View Candidates
+                </a>
+            </div>
+
+        </div>
+
+        <a href="/" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+</body>
+
+</html>

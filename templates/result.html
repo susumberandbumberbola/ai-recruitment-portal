@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Evaluation Result</title>
+
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #28a745;
+            margin: 20px 0;
+        }
+
+        .details {
+            text-align: left;
+            margin-top: 25px;
+            line-height: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #1e3c72;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background: #16315c;
+        }
+        .analysis-card{
+    margin-top:30px;
+    text-align:left;
+}
+
+.score-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.score-box h3{
+    margin-bottom:10px;
+    color:#1e3c72;
+}
+
+.score{
+    font-size:60px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.excellent{
+    color:#28a745;
+}
+
+.good{
+    color:#2563eb;
+}
+
+.poor{
+    color:#dc3545;
+}
+
+.average{
+    color:#f97316;
+}
+
+.progress{
+    width:100%;
+    height:18px;
+    background:#ececec;
+    border-radius:20px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.progress-bar{
+    height:100%;
+    border-radius:20px;
+    transition:0.5s;
+}
+
+.progress-excellent{
+    background:#28a745;
+}
+
+.progress-good{
+    background:#ff9800;
+}
+
+.progress-poor{
+    background:#dc3545;
+}
+
+.score-text{
+    font-size:18px;
+    font-weight:bold;
+    color:#666;
+}
+
+.section{
+    background:white;
+    margin-top:25px;
+    padding:22px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.section h3{
+    color:#1e3c72;
+    margin-bottom:12px;
+}
+
+.section ul{
+    padding-left:20px;
+}
+
+.section li{
+    margin-bottom:8px;
+    line-height:1.6;
+}
+
+.section:nth-of-type(1){
+    border-left:6px solid #4CAF50;
+}
+
+.section:nth-of-type(2){
+    border-left:6px solid #E53935;
+}
+
+.section:nth-of-type(3){
+    border-left:6px solid #2196F3;
+}
+
+.section:nth-of-type(4){
+    border-left:6px solid #FF9800;
+}
+
+.ready{
+    color:#16a34a;
+    font-size:20px;
+    font-weight:600;
+    margin-top:12px;
+}
+
+.almost{
+    color:#f59e0b;
+    font-size:20px;
+    font-weight:600;
+    margin-top:12px;
+}
+
+.needs{
+    color:#ea580c;
+    font-size:20px;
+    font-weight:600;
+    margin-top:12px;
+}
+
+.early{
+    color:#dc2626;
+    font-size:20px;
+    font-weight:600;
+    margin-top:12px;
+}
+
+    </style>
+    
+
+</head>
+
+<body>
+
+    
+    <div class="header">
+        <h1>AI Resume Screening Result</h1>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Resume Successfully Processed</h2>
+
+            <div class="details">
+
+                <p><strong>Name:</strong> {{ name }}</p>
+
+                <p><strong>Email:</strong> {{ email }}</p>
+
+                <p><strong>Job Role:</strong> {{ job_role }}</p>
+
+                <p><strong>Resume:</strong> {{ resume_file }}</p>
+
+                <p><strong>Status:</strong> Applied</p>
+
+            </div>
+
+        <h2>🤖 AI Resume Analysis</h2>
+        
+        <div class="analysis-card">
+        
+            <div class="score-box">
+            
+                <h3>AI Match Score</h3>
+            
+                <div class="
+                    {% if analysis.score >= 80 %}
+                        score excellent
+                    {% elif analysis.score >= 60 %}
+                        score good
+                    {% else %}
+                        score poor
+                    {% endif %}
+                ">
+                    {{ analysis.score }}%
+                </div>
+            
+                <div class="progress">
+            
+                    <div class="
+                        progress-bar
+                        {% if analysis.score >= 80 %}
+                            progress-excellent
+                        {% elif analysis.score >= 60 %}
+                            progress-good
+                        {% else %}
+                            progress-poor
+                        {% endif %}
+                    " style="width: {{ analysis.score }}%;">
+            
+                    </div>
+            
+                </div>
+            
+                <p class="score-text">
+            
+                    {% if analysis.score >= 80 %}
+                    Excellent Match ⭐
+                    {% elif analysis.score >= 60 %}
+                    Good Match 👍
+                    {% else %}
+                    Needs Improvement 📌
+                    {% endif %}
+            
+                </p>
+            
+            </div>
+        
+            <div class="section">
+                <h3>✅ Skills Found</h3>
+                <ul>
+                    {% for skill in analysis.skills %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h3>❌ Missing Skills</h3>
+                <ul>
+                    {% for skill in analysis.missing_skills %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h3>💪 Strengths</h3>
+                <ul>
+                    {% for strength in analysis.strengths %}
+                    <li>{{ strength }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="score-box">
+            
+                <h3>🎓 Campus Placement Readiness</h3>
+            
+                <div class="
+                    {% if analysis.placement_readiness >= 85 %}
+                        score excellent
+                    {% elif analysis.placement_readiness >= 70 %}
+                        score good
+                    {% elif analysis.placement_readiness >= 50 %}
+                        score average
+                    {% else %}
+                        score poor
+                    {% endif %}
+                ">
+                    {{ analysis.placement_readiness }}%
+                </div>
+            
+                {% if analysis.readiness_level == "Placement Ready" %}
+            
+                <p class="ready">🟢 {{ analysis.readiness_level }}</p>
+            
+                {% elif analysis.readiness_level == "Almost Ready" %}
+            
+                <p class="almost">🟡 {{ analysis.readiness_level }}</p>
+            
+                {% elif analysis.readiness_level == "Needs Improvement" %}
+            
+                <p class="needs">🟠 {{ analysis.readiness_level }}</p>
+            
+                {% else %}
+            
+                <p class="early">🔴 {{ analysis.readiness_level }}</p>
+            
+                {% endif %}
+            
+            </div>
+
+            <div class="section">
+            
+                <h3>🛣 Placement Roadmap</h3>
+            
+                <ul>
+            
+                    {% for step in analysis.placement_roadmap %}
+            
+                    <li>{{ step }}</li>
+            
+                    {% endfor %}
+            
+                </ul>
+            
+            </div>
+
+            <div class="section">
+                <h3>📈 Resume Improvement Suggestions</h3>
+                <ul>
+                    {% for suggestion in analysis.suggestions %}
+                    <li>{{ suggestion }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        
+        </div>
+
+
+            <a href="/candidate" class="btn">
+                Back to Candidate Portal
+            </a>
+
+        </div>
+
+    </div>
+    
+
+</body>
+
+</html>

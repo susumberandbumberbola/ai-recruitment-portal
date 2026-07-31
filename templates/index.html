@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recruitment Portal | Smart Hiring</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+}
+
+h2{
+    color:#0f172a;
+    margin-bottom:30px;
+    font-size:28px;
+}
+
+        .container{
+
+    background:white;
+
+    width:560px;
+
+    padding:55px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+
+    transition:.3s;
+}
+
+.container:hover{
+
+    transform:translateY(-4px);
+}
+
+
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+
+        .btn{
+
+    display:block;
+
+    width:100%;
+
+    padding:16px;
+
+    margin:18px 0;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+        .candidate{
+
+    background:#16a34a;
+}
+
+.candidate:hover{
+
+    background:#15803d;
+
+    transform:translateY(-3px);
+}
+
+        .recruiter{
+
+    background:#2563eb;
+}
+
+.recruiter:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-3px);
+}
+
+        .footer{
+
+    margin-top:30px;
+
+    color:#64748b;
+
+    font-size:14px;
+
+    letter-spacing:1px;
+}
+
+.tagline{
+
+    margin-top:15px;
+
+    color:#475569;
+
+    font-size:17px;
+
+    line-height:1.8;
+}
+
+.badge{
+
+    display:inline-block;
+
+    margin-top:18px;
+
+    padding:8px 18px;
+
+    background:rgba(255,255,255,0.15);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    border-radius:25px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    backdrop-filter:blur(8px);
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo{
+    margin-bottom:2px;
+}
+
+.hero h1{
+    color:white;
+    font-size:42px;
+    font-weight:700;
+    margin:0 0 6px 0;
+}
+
+.hero-tagline{
+    color:#dbeafe;
+    font-size:18px;
+    font-weight:300;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="hero">
+    
+        <div class="logo">
+        
+            <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#60A5FA" />
+                        <stop offset="100%" stop-color="#2563EB" />
+                    </linearGradient>
+                </defs>
+        
+                <!-- Blue circle -->
+                <circle cx="50" cy="50" r="42" fill="url(#grad)" />
+        
+                <!-- Person -->
+                <circle cx="45" cy="40" r="8" fill="white" />
+        
+                <path d="M30 63
+                     C30 52 60 52 60 63" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" />
+        
+                <!-- Magnifying Glass -->
+                <circle cx="63" cy="58" r="10" fill="none" stroke="white" stroke-width="4" />
+        
+                <line x1="70" y1="65" x2="79" y2="74" stroke="white" stroke-width="4" stroke-linecap="round" />
+        
+            </svg>
+        
+        </div>
+    
+        <h1>AI-Powered Resume Intelligence Portal</h1>
+    
+        <p class="hero-tagline">
+            Hire Smarter |
+            Transforming Resumes into Hiring Insights.
+        </p>
+    
+        <div class="badge">
+            Powered by AI
+        </div>
+    
+    </div>
+    
+    <div class="container">
+    
+        <h2>Choose Your Portal</h2>
+    
+        <a href="/candidate" class="btn candidate">
+            👤 Continue as Candidate
+        </a>
+    
+        <a href="/recruiter_home" class="btn recruiter">
+            💼 Continue as Recruiter
+        </a>
+    
+        <div class="footer">
+            Fast • Intelligent • Fair Hiring
+        </div>
+    
+    </div>
+
+</body>
+
+</html>

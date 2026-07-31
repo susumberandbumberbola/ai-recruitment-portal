@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Resume Insights</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+
+            padding: 25px;
+
+        }
+
+
+        .container {
+
+            max-width: 750px;
+
+            margin: auto;
+
+        }
+
+
+        h1{
+color:white;
+text-align:center;
+font-size:30px;
+margin-bottom:25px;
+}
+
+
+        .card{
+
+background:white;
+
+padding:22px;
+
+border-radius:15px;
+
+margin-bottom:18px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+
+        h2{
+
+color:#1e3a8a;
+
+font-size:20px;
+
+margin-bottom:12px;
+
+}
+ .score{
+
+font-size:36px;
+
+font-weight:bold;
+
+color:#16a34a;
+
+}
+
+
+        .tag{
+
+display:inline-block;
+
+background:#dbeafe;
+
+color:#1d4ed8;
+
+padding:6px 12px;
+
+border-radius:20px;
+
+margin:4px;
+
+font-size:14px;
+
+}
+
+
+        li {
+
+            margin: 10px 0;
+
+            color: #475569;
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+
+        <h1>📊 AI Resume Insights</h1>
+
+
+        {% for app in applications %}
+
+
+        <div class="card">
+
+
+            <h2>{{ app.job_role }}</h2>
+
+
+            <p>AI Match Score</p>
+
+            <div class="score">
+
+                {{ app.score }}%
+
+            </div>
+
+
+            <hr><br>
+
+
+            <h2>🧠 Detected Skills</h2>
+
+
+            {% for skill in (app.skills or '').split(',') %}
+
+            <span class="tag">
+                {{ skill.strip() }}
+            </span>
+
+            {% endfor %}
+
+
+
+            <br><br>
+
+
+            <h2>📚 Skills To Improve</h2>
+
+
+            <ul>
+
+                {% for skill in (app.missing_skills or '').split(',') %}
+                
+                <li>{{ skill.strip() }}</li>
+                
+                {% endfor %}
+
+            </ul>
+
+
+            <br>
+
+
+            <h2>💡 AI Suggestions</h2>
+
+
+            <ul>
+
+                {% for suggestion in (app.ai_feedback or '').split(',') %}
+                
+                <li>{{ suggestion.strip() }}</li>
+                
+                {% endfor %}
+
+            </ul>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</body>
+
+</html>

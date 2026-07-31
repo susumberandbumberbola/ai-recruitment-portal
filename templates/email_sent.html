@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Sent Successfully</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            width: 520px;
+            padding: 45px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+        }
+
+        .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .info {
+            background: #f8fafc;
+            border-left: 5px solid #2563eb;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .info p {
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="icon">✅</div>
+
+        <h1>Candidate Notification Sent</h1>
+        
+        <p>
+            The AI screening process is complete, and the shortlisted candidate has been notified successfully.
+        </p>
+
+        <div class="info">
+
+            <p><strong>Candidate:</strong> {{ name }}</p>
+
+            <p><strong>Email:</strong> {{ email }}</p>
+
+            <p><strong>Job Role:</strong> {{ job_role }}</p>
+
+        </div>
+
+        <p>
+            The candidate can now check their inbox for the interview notification.
+        </p>
+
+        <a href="/dashboard" class="btn">
+            Return to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

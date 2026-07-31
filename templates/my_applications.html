@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+
+            min-height: 100vh;
+
+            padding: 40px;
+
+        }
+
+        .container {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+        }
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 40px;
+
+        }
+
+        .header h1 {
+
+            color: white;
+
+            font-size: 38px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .header p {
+
+            color: #dbeafe;
+
+            font-size: 18px;
+
+        }
+
+        .application {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            margin-bottom: 25px;
+
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+
+            transition: .3s;
+
+        }
+
+        .application:hover {
+
+            transform: translateY(-5px);
+
+        }
+
+        .top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+        }
+
+        .job {
+
+            font-size: 24px;
+
+            font-weight: 600;
+
+            color: #0f172a;
+
+        }
+
+        .score {
+
+            background: #dbeafe;
+
+            color: #1d4ed8;
+
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            font-weight: 600;
+
+        }
+
+        .status {
+
+            display: inline-block;
+
+            padding: 8px 18px;
+
+            border-radius: 30px;
+
+            font-weight: 600;
+
+            margin-bottom: 20px;
+
+        }
+
+        .applied {
+
+            background: #fef3c7;
+
+            color: #92400e;
+
+        }
+
+        .shortlisted {
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+        }
+
+        .rejected {
+
+            background: #fee2e2;
+
+            color: #dc2626;
+
+        }
+
+        .timeline {
+
+            margin-top: 20px;
+
+            padding-left: 20px;
+
+        }
+
+        .timeline li {
+
+            margin-bottom: 12px;
+
+            color: #475569;
+
+        }
+
+        .button {
+
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 12px 22px;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-weight: 600;
+
+        }
+
+        .button:hover {
+
+            background: #1d4ed8;
+
+        }
+
+        .empty {
+
+            background: white;
+
+            padding: 50px;
+
+            text-align: center;
+
+            border-radius: 18px;
+
+        }
+
+        .empty h2 {
+
+            color: #1e293b;
+
+            margin-bottom: 15px;
+
+        }
+
+        .empty p {
+
+            color: #64748b;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>My Applications</h1>
+
+            <p>Track every stage of your recruitment journey.</p>
+
+        </div>
+
+        {% if applications %}
+
+        {% for app in applications %}
+
+        <div class="application">
+
+            <div class="top">
+
+                <div class="job">
+
+                    {{ app.job_role }}
+
+                </div>
+
+                <div class="score">
+
+                    ⭐ {{ app.score }}%
+
+                </div>
+
+            </div>
+
+            {% if app.status=="Applied" %}
+
+            <div class="status applied">
+
+                🟡 Under Review
+
+            </div>
+
+            {% elif app.status=="Shortlisted" %}
+
+            <div class="status shortlisted">
+
+                🟢 Shortlisted
+
+            </div>
+
+            {% else %}
+
+            <div class="status rejected">
+
+                🔴 Rejected
+
+            </div>
+
+            {% endif %}
+
+            <ul class="timeline">
+
+                <li>✅ Resume Submitted</li>
+
+                <li>🤖 AI Resume Analysis Completed</li>
+
+                {% if app.status=="Applied" %}
+
+                <li>⏳ Recruiter is reviewing your application.</li>
+
+                {% elif app.status=="Shortlisted" %}
+
+                <li>🎉 Congratulations! You have been shortlisted.</li>
+
+                <li>📧 Please check your email for interview details.</li>
+
+                {% else %}
+
+                <li>Application closed.</li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="empty">
+
+            <h2>No Applications Yet</h2>
+
+            <p>You haven't applied for any jobs.</p>
+
+            <a href="/upload" class="button">
+
+                Apply Now
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

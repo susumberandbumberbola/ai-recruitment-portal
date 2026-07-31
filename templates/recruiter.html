@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    ```
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ranked Candidates</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: #1e3c72;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .download {
+            background: #007bff;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .download:hover {
+            background: #0056b3;
+        }
+
+        .shortlist {
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .shortlist:hover {
+            background: #218838;
+        }
+
+        .reject {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .reject:hover {
+            background: #b52a37;
+        }
+
+        .contact {
+            background: #17a2b8;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .analysis{
+    background:#6f42c1;
+    color:white;
+    padding:8px 15px;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+.analysis:hover{
+    background:#5a32a3;
+}
+
+        .contact:hover {
+            background: #138496;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back:hover {
+            background: #545b62;
+        }
+
+        .rank {
+            font-weight: bold;
+            color: #1e3c72;
+        }
+    </style>
+    ```
+
+</head>
+
+<body>
+
+    ```
+    <div class="header">
+
+        <h1>{{ role }}</h1>
+
+        <p>AI Ranked Candidates</p>
+
+    </div>
+
+    <div class="container">
+
+        <table>
+
+            <tr>
+
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th>Actions</th>
+                <th>Shortlist</th>
+                <th>Reject</th>
+                <th>Contact</th>
+
+            </tr>
+
+            {% for candidate in candidates %}
+
+            <tr>
+
+                <td class="rank">
+                    {{ loop.index }}
+                </td>
+
+                <td>
+                    {{ candidate.name }}
+                </td>
+
+                <td>
+                    {{ candidate.email }}
+                </td>
+
+                <td>
+                    {{ candidate.score }}%
+                </td>
+
+                <td>
+                    {{ candidate.status }}
+                </td>
+
+                <td>
+                
+                    <a href="/uploads/{{ candidate.resume_file }}" class="download" target="_blank">
+                        📄 View Resume
+                    </a>
+                
+                    <br><br>
+                
+                    <a href="/candidate_analysis/{{ candidate.id }}" class="analysis">
+                        🤖 AI Analysis
+                    </a>
+                
+                </td>
+
+                <td>
+
+                    <a href="/update_status/{{ candidate.id }}/Shortlisted" class="shortlist">
+
+                        Shortlist
+
+                    </a>
+
+                </td>
+
+                <td>
+
+                    <a href="/update_status/{{ candidate.id }}/Rejected" class="reject">
+
+                        Reject
+
+                    </a>
+
+                </td>
+
+                <td>
+
+                    {% if candidate.status == "Shortlisted" %}
+
+                    <a href="/contact_candidate/{{ candidate.id }}" class="contact">
+
+                        Contact
+
+                    </a>
+
+                    {% else %}
+
+                    -
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <a href="/dashboard" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+    ```
+
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Mail
+SQLAlchemy
+PyPDF2
+groq
+python-dotenv
+gunicorn

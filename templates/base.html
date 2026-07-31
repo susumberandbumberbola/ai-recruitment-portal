@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{% block title %}AI Recruitment Portal{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #1e3c72;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            color: #ffd700;
+        }
+
+        .content {
+            padding: 20px;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/candidate_register">📝 Register</a>
+        <a href="/candidate_login">👤 Candidate Login</a>
+        <a href="/upload">📄 Upload Resume</a>
+        <a href="/recruiter_login">💼 Recruiter Login</a>
+    </div>
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+
+</html>
